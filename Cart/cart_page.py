@@ -1,12 +1,13 @@
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-driver = webdriver.Chrome()
 
 
 class CartPage:
     def __init__(self,driver):
         self.driver = driver
 
+    def get_item_names(self):
+        items = self.driver.find_element(By.CLASS_NAME, "inventory_item_name")
+        return[item.text for item in items]
 
-    def get_item_name(self):
-        item =  driver.find_element(By.CLASSNAME, "inventory_item_name")
+    def remove_backpack(self):
+        self.driver.find_element(By.ID, "remove-sauce-labs-backpack").click()
